@@ -1,0 +1,17 @@
+# golangci-lint v2 configuration. Kept small and explicit, so every linter here
+# can be explained: each one catches a class of bug we actually care about.
+version: "2"
+
+linters:
+  # standard = errcheck, govet, ineffassign, staticcheck, unused
+  default: standard
+  enable:
+    - bodyclose   # HTTP response bodies must be closed (health checks, webhooks)
+    - noctx       # outgoing HTTP requests must carry a context (cancellation, timeouts)
+    - errorlint   # wrap and compare errors with %w / errors.Is, not == or type switches
+    - misspell    # typos in comments and strings
+    - unconvert   # pointless type conversions
+
+formatters:
+  enable:
+    - gofmt

@@ -1,0 +1,8 @@
+# Store and check out text files with LF endings on every OS.
+# WHY: scripts are edited on Windows but run on Rocky Linux; CRLF endings break Bash
+# ("$'\r': command not found") and make gofmt report every file as changed.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
